@@ -1,0 +1,317 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2025  Altera Corporation. All rights reserved.
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, the Altera Quartus Prime License Agreement,
+# the Altera IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Altera and sold by Altera or its authorized distributors.  Please
+# refer to the Altera Software License Subscription Agreements 
+# on the Quartus Prime software download page.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+# Date created = 20:51:11  February 26, 2026
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		stereo_cam_impl1_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Intel recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus Prime software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSEMA5F31C6
+set_global_assignment -name TOP_LEVEL_ENTITY stereo_cam_impl1
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 25.1STD.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "20:51:11  FEBRUARY 26, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name BOARD "DE1-SoC Board"
+set_global_assignment -name EDA_SIMULATION_TOOL "Questa Altera FPGA (VHDL)"
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT VHDL -section_id eda_simulation
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_timing
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
+
+
+#----------------------------------------------------------------------
+#CLK
+#----------------------------------------------------------------------
+
+set_location_assignment PIN_AF14 -to clk_50
+
+#----------------------------------------------------------------------
+#Push buttons
+#----------------------------------------------------------------------
+# KEY0 - btn_RESET
+# KEY1 - btn_up_delta_y
+# KEY2 - btn_down_delta_y
+# KEY3 - btn_resend_reg_values
+
+set_location_assignment PIN_AA14 -to btn_RESET
+set_location_assignment PIN_AA15 -to btn_up_delta_y
+set_location_assignment PIN_W15 -to btn_down_delta_y
+set_location_assignment PIN_Y16 -to btn_resend_reg_values
+
+#----------------------------------------------------------------------
+#Slide switches
+#----------------------------------------------------------------------
+# SW0 - sw_mode_default
+# SW1 - sw_mode_disparity
+
+set_location_assignment PIN_AB12 -to sw_mode_default
+set_location_assignment PIN_AC12 -to sw_mode_disparity
+
+#----------------------------------------------------------------------
+# LEDs
+#----------------------------------------------------------------------
+# LEDR 0 - LED_reset
+# LEDR 1 - LED_cam_config_done_a
+# LEDR 2 - LED_cam_config_done_b
+
+set_location_assignment PIN_V16 -to LED_reset
+set_location_assignment PIN_W16 -to LED_cam_config_done_a
+set_location_assignment PIN_V17 -to LED_cam_config_done_b
+
+#----------------------------------------------------------------------
+#VGA
+#----------------------------------------------------------------------
+
+set_location_assignment PIN_F13 -to vga_r[7]
+set_location_assignment PIN_E12 -to vga_r[6]
+set_location_assignment PIN_D12 -to vga_r[5]
+set_location_assignment PIN_C12 -to vga_r[4]
+set_location_assignment PIN_B12 -to vga_r[3]
+set_location_assignment PIN_E13 -to vga_r[2]
+set_location_assignment PIN_C13 -to vga_r[1]
+set_location_assignment PIN_A13 -to vga_r[0]
+set_location_assignment PIN_E11 -to vga_g[7]
+set_location_assignment PIN_F11 -to vga_g[6]
+set_location_assignment PIN_G12 -to vga_g[5]
+set_location_assignment PIN_G11 -to vga_g[4]
+set_location_assignment PIN_G10 -to vga_g[3]
+set_location_assignment PIN_H12 -to vga_g[2]
+set_location_assignment PIN_J10 -to vga_g[1]
+set_location_assignment PIN_J9 -to vga_g[0]
+set_location_assignment PIN_J14 -to vga_b[7]
+set_location_assignment PIN_G15 -to vga_b[6]
+set_location_assignment PIN_F15 -to vga_b[5]
+set_location_assignment PIN_H14 -to vga_b[4]
+set_location_assignment PIN_F14 -to vga_b[3]
+set_location_assignment PIN_H13 -to vga_b[2]
+set_location_assignment PIN_G13 -to vga_b[1]
+set_location_assignment PIN_B13 -to vga_b[0]
+
+set_location_assignment PIN_B11 -to vga_hsync
+set_location_assignment PIN_D11 -to vga_vsync
+set_location_assignment PIN_F10 -to vga_blank_N
+set_location_assignment PIN_C10 -to vga_sync_N
+set_location_assignment PIN_A11 -to vga_CLK
+
+#----------------------------------------------------------------------
+#ov7670 A (Left cam)
+#----------------------------------------------------------------------
+
+set_location_assignment PIN_AJ19 -to ov7670_data_a[7]
+set_location_assignment PIN_AK19 -to ov7670_data_a[6]
+set_location_assignment PIN_AK18 -to ov7670_data_a[5]
+set_location_assignment PIN_AK16 -to ov7670_data_a[4]
+set_location_assignment PIN_Y18 -to ov7670_data_a[3]
+set_location_assignment PIN_AD17 -to ov7670_data_a[2]
+set_location_assignment PIN_Y17 -to ov7670_data_a[1]
+set_location_assignment PIN_AC18 -to ov7670_data_a[0]
+
+set_location_assignment PIN_AH18 -to ov7670_pclk_a
+set_location_assignment PIN_AH17 -to ov7670_xclk_a
+set_location_assignment PIN_AG16 -to ov7670_pwdn_a
+set_location_assignment PIN_AE16 -to ov7670_reset_a
+set_location_assignment PIN_AF16 -to ov7670_sioc_a
+set_location_assignment PIN_AG17 -to ov7670_siod_a
+set_location_assignment PIN_AA18 -to ov7670_vsync_a
+set_location_assignment PIN_AA19 -to ov7670_href_a
+
+#----------------------------------------------------------------------
+#ov7670 B (Right cam)
+#----------------------------------------------------------------------
+
+set_location_assignment PIN_AF25 -to ov7670_data_b[7]
+set_location_assignment PIN_AE24 -to ov7670_data_b[6]
+set_location_assignment PIN_AE23 -to ov7670_data_b[5]
+set_location_assignment PIN_AD24 -to ov7670_data_b[4]
+set_location_assignment PIN_AC23 -to ov7670_data_b[3]
+set_location_assignment PIN_AB21 -to ov7670_data_b[2]
+set_location_assignment PIN_AA21 -to ov7670_data_b[1]
+set_location_assignment PIN_AB17 -to ov7670_data_b[0]
+
+set_location_assignment PIN_AG26 -to ov7670_pclk_b
+set_location_assignment PIN_AH24 -to ov7670_xclk_b
+set_location_assignment PIN_AH27 -to ov7670_pwdn_b
+set_location_assignment PIN_AJ27 -to ov7670_reset_b
+set_location_assignment PIN_AK29 -to ov7670_sioc_b
+set_location_assignment PIN_AK28 -to ov7670_siod_b
+set_location_assignment PIN_AK27 -to ov7670_vsync_b
+set_location_assignment PIN_AJ26 -to ov7670_href_b
+
+#----------------------------------------------------------------------
+#SDRAM
+#----------------------------------------------------------------------
+
+# NOTE: SDRAM functionality currently commented out;
+
+#set_location_assignment PIN_AJ14 -to DRAM_ADDR[12]
+#set_location_assignment PIN_AH13 -to DRAM_ADDR[11]
+#set_location_assignment PIN_AG12 -to DRAM_ADDR[10]
+#set_location_assignment PIN_AG13 -to DRAM_ADDR[9]
+#set_location_assignment PIN_AH15 -to DRAM_ADDR[8]
+#set_location_assignment PIN_AF15 -to DRAM_ADDR[7]
+#set_location_assignment PIN_AD14 -to DRAM_ADDR[6]
+#set_location_assignment PIN_AC14 -to DRAM_ADDR[5]
+#set_location_assignment PIN_AB15 -to DRAM_ADDR[4]
+#set_location_assignment PIN_AE14 -to DRAM_ADDR[3]
+#set_location_assignment PIN_AG15 -to DRAM_ADDR[2]
+#set_location_assignment PIN_AH14 -to DRAM_ADDR[1]
+#set_location_assignment PIN_AK14 -to DRAM_ADDR[0]
+
+#set_location_assignment PIN_AK6 -to DRAM_DQ[0]
+#set_location_assignment PIN_AJ7 -to DRAM_DQ[1]
+#set_location_assignment PIN_AK7 -to DRAM_DQ[2]
+#set_location_assignment PIN_AK8 -to DRAM_DQ[3]
+#set_location_assignment PIN_AK9 -to DRAM_DQ[4]
+#set_location_assignment PIN_AG10 -to DRAM_DQ[5]
+#set_location_assignment PIN_AK11 -to DRAM_DQ[6]
+#set_location_assignment PIN_AJ11 -to DRAM_DQ[7]
+#set_location_assignment PIN_AH10 -to DRAM_DQ[8]
+#set_location_assignment PIN_AJ10 -to DRAM_DQ[9]
+#set_location_assignment PIN_AJ9 -to DRAM_DQ[10]
+#set_location_assignment PIN_AH9 -to DRAM_DQ[11]
+#set_location_assignment PIN_AH8 -to DRAM_DQ[12]
+#set_location_assignment PIN_AH7 -to DRAM_DQ[13]
+#set_location_assignment PIN_AJ6 -to DRAM_DQ[14]
+#set_location_assignment PIN_AJ5 -to DRAM_DQ[15]
+
+#set_location_assignment PIN_AF13 -to DRAM_BA_0
+#set_location_assignment PIN_AJ12 -to DRAM_BA_1
+#set_location_assignment PIN_AF11 -to DRAM_CAS_N
+#set_location_assignment PIN_AK13 -to DRAM_CKE
+#set_location_assignment PIN_AH12 -to DRAM_CLK
+#set_location_assignment PIN_AG11 -to DRAM_CS_N
+#set_location_assignment PIN_AB13 -to DRAM_LDQM
+#set_location_assignment PIN_AK12 -to DRAM_UDQM
+#set_location_assignment PIN_AE13 -to DRAM_RAS_N
+#set_location_assignment PIN_AA13 -to DRAM_WE_N
+
+#----------------------------------------------------------------------
+#SEG7
+#----------------------------------------------------------------------
+
+# HEX1, HEX0 --> count displayed on
+set_location_assignment PIN_AE26 -to delta_y_digit0[0]
+set_location_assignment PIN_AE27 -to delta_y_digit0[1]
+set_location_assignment PIN_AE28 -to delta_y_digit0[2]
+set_location_assignment PIN_AG27 -to delta_y_digit0[3]
+set_location_assignment PIN_AF28 -to delta_y_digit0[4]
+set_location_assignment PIN_AG28 -to delta_y_digit0[5]
+set_location_assignment PIN_AH28 -to delta_y_digit0[6]
+set_location_assignment PIN_AJ29 -to delta_y_digit1[0]
+set_location_assignment PIN_AH29 -to delta_y_digit1[1]
+set_location_assignment PIN_AH30 -to delta_y_digit1[2]
+set_location_assignment PIN_AG30 -to delta_y_digit1[3]
+set_location_assignment PIN_AF29 -to delta_y_digit1[4]
+set_location_assignment PIN_AF30 -to delta_y_digit1[5]
+set_location_assignment PIN_AD27 -to delta_y_digit1[6]
+
+# HEX3, HEX2 --> used for just displaying "-" sign for negative counts
+set_location_assignment PIN_AB23 -to HEX2[0]
+set_location_assignment PIN_AE29 -to HEX2[1]
+set_location_assignment PIN_AD29 -to HEX2[2]
+set_location_assignment PIN_AC28 -to HEX2[3]
+set_location_assignment PIN_AD30 -to HEX2[4]
+set_location_assignment PIN_AC29 -to HEX2[5]
+set_location_assignment PIN_AC30 -to HEX2[6]
+set_location_assignment PIN_AD26 -to HEX3[0]
+set_location_assignment PIN_AC27 -to HEX3[1]
+set_location_assignment PIN_AD25 -to HEX3[2]
+set_location_assignment PIN_AC25 -to HEX3[3]
+set_location_assignment PIN_AB28 -to HEX3[4]
+set_location_assignment PIN_AB25 -to HEX3[5]
+set_location_assignment PIN_AB22 -to HEX3[6]
+
+# HEX5, HEX4 --> always off
+set_location_assignment PIN_AA24 -to HEX4[0]
+set_location_assignment PIN_Y23 -to HEX4[1]
+set_location_assignment PIN_Y24 -to HEX4[2]
+set_location_assignment PIN_W22 -to HEX4[3]
+set_location_assignment PIN_W24 -to HEX4[4]
+set_location_assignment PIN_V23 -to HEX4[5]
+set_location_assignment PIN_W25 -to HEX4[6]
+set_location_assignment PIN_V25 -to HEX5[0]
+set_location_assignment PIN_AA28 -to HEX5[1]
+set_location_assignment PIN_Y27 -to HEX5[2]
+set_location_assignment PIN_AB27 -to HEX5[3]
+set_location_assignment PIN_AB26 -to HEX5[4]
+set_location_assignment PIN_AA26 -to HEX5[5]
+set_location_assignment PIN_AA25 -to HEX5[6]
+
+
+#----------------------------------------------------------------------
+#
+#----------------------------------------------------------------------
+
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name VHDL_FILE disparity_calculator_SAD.vhd
+set_global_assignment -name VHDL_FILE disparity_calculator_CENSUS.vhd
+set_global_assignment -name VHDL_FILE address_generator.vhd
+set_global_assignment -name VHDL_FILE img_rectification_counter.vhd
+set_global_assignment -name VHDL_FILE hex2led.vhd
+set_global_assignment -name VHDL_FILE edge_detection.vhd
+set_global_assignment -name VHDL_FILE bin2bcd.vhd
+set_global_assignment -name SOURCE_FILE my_frame_buffer_15to0_8bits.cmp
+set_global_assignment -name VHDL_FILE frame_buffer_8bits.vhd
+set_global_assignment -name SOURCE_FILE my_frame_buffer_15to0_4bits.cmp
+set_global_assignment -name SOURCE_FILE my_frame_buffer_15to0.cmp
+set_global_assignment -name SOURCE_FILE my_altpll_2.cmp
+set_global_assignment -name SOURCE_FILE my_altpll_1.cmp
+set_global_assignment -name VHDL_FILE frame_buffer_12bits.vhd
+set_global_assignment -name VHDL_FILE frame_buffer_4bits.vhd
+set_global_assignment -name VHDL_FILE converter_grayscale.vhd
+set_global_assignment -name VHDL_FILE vga_driver.vhd
+set_global_assignment -name VHDL_FILE ov7670_configuration.vhd
+set_global_assignment -name VHDL_FILE top_level.vhd
+set_global_assignment -name VHDL_FILE ov7670_registers.vhd
+set_global_assignment -name VHDL_FILE ov7670_capture.vhd
+set_global_assignment -name VHDL_FILE i2c_sender.vhd
+set_global_assignment -name VHDL_FILE debounce.vhd
+set_global_assignment -name QIP_FILE my_altpll_2.qip
+set_global_assignment -name SIP_FILE my_altpll_2.sip
+set_global_assignment -name QIP_FILE my_altpll_1.qip
+set_global_assignment -name SIP_FILE my_altpll_1.sip
+set_global_assignment -name QIP_FILE my_frame_buffer_15to0.qip
+set_global_assignment -name QIP_FILE my_frame_buffer_15to0_4bits.qip
+set_global_assignment -name QIP_FILE my_frame_buffer_15to0_8bits.qip
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

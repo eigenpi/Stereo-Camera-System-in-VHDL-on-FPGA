@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<simPackage>
+ <file path="my_altpll_2_sim/my_altpll_2.vho" type="VHDL" />
+ <topLevel name="my_altpll_2" />
+ <deviceFamily name="cyclonev" />
+</simPackage>
